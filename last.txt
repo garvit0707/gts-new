@@ -1,0 +1,4 @@
+have refactoring-specialist work with the vue-expert to identify reusable  │
+│   components and ways to more efficiently migrate our old vuetify            │
+│   components to our common shadcdn versions. i do not want repetive          │
+│   components or duplicated code.

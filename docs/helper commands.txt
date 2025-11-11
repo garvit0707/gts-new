@@ -1,0 +1,49 @@
+#########2.
+
+Go through the the secrets-manager - view secret and edit action buttons you just created and improve them significantly:
+
+Reflect on mistakes you made, inconsistencies, and anything visually off.
+
+Apply modern UI/UX best practices (spacing, typography, alignment, hierarchy, color balance, accessibility).
+Use our common ui compoments created at ~/components/UI/ , prefer to extend them than create new ones.
+
+Make sure the layout feels balanced and professional while keeping the same color palette and vision.
+
+Fix awkward placements, improve component consistency and make sure everything looks professional and polished.
+
+make sure chips and placement of text has appropriate padding and looks nice.  look for alternatives to chips that meet our design standards and are cool.
+
+choose DE as a countryand notice the errors, resovle them as the vue 2 version works fine. ensure all the complex JSON editing and city prefixes is working correctly.
+
+#########1.
+
+
+/sc:improve add a todo to fix the process_passports, create_batch, start_batch, process_bulk_passports  as we are not displaying all the cities and their options that are available.   The menu is quite big and I welcome ideas to organize it better but the user has to be able to get to each city they have access to and the appropriate page with parameters. ideally the search allows by country and the consulate to make it easier.  following our best practices and migrating to shadcdn and vue3. ensure we use our resuable components and analyze the original functionality to ensure our new version has everything neeeded. use configuration.vue as an example, ensure to reuse existing components.
+
+look for components that are already migrated to shadcdn, prefer these. do not creat any new components before being sure that we do not have existing functionality already.
+
+Style: Clean, modern, minimal. Focus on clarity, no clutter.
+
+Target audience: non technical staff working in courier shop who want a quick overview of business health.
+
+Vibe: Professional but approachable (not overly corporate).
+
+work on each page in parallel and do not stop until both are working perfectly and pass our criteria.
+
+jwt is eyJraWQiOiJJdkRKV250cjZ0KzlaeFRJVmJ6S2NIUXpZOUNKTlJFWmFWbFNhYmI1MUE0PSIsImFsZyI6IlJTMjU2In0.eyJhdF9oYXNoIjoiMUpEaUlvR2lzZWxNR0pramZtVlZvUSIsImN1c3RvbTpjb3VudHJ5IjoiZ2VybWFueSIsInN1YiI6IjMwMDViM2NlLTU4OTQtNDQxMy04MDcxLWRmZmRiYTA1NWIyZiIsImNvZ25pdG86Z3JvdXBzIjpbImJ1bGdhcmlhIiwibWFkaW5haCIsIm5vcndheSIsImdlcm1hbnkiLCJzd2VkZW4iLCJ0b25nYSIsImluZG9uZXNpYSIsInVzYSIsInRyYWNraW5nIiwib2ZmaWNlIiwicGhpbGlwcGluZXMiLCJiZWlqaW5nIiwiYXVzdHJpYSIsInVhZSIsImFkbWluIiwiYmFuZ2xhZGVzaCIsInNsb3Zha2lhIiwidW5pdGVkX2FyYWJfZW1pcmF0ZXMiLCJjYW1ib2RpYSIsInFhdGFyIiwicG9sYW5kIiwiYWxfam91ZiIsInN3aXR6ZXJsYW5kIiwiZGVubWFyayIsIm92ZXJyaWRlX3BheW1lbnQiLCJyaXlhZGgiLCJ2ZnNfYWRtaW4iLCJjemVjaF9yZXB1YmxpYyIsInR1cmtleSIsInNhdWRpX2FyYWJpYSIsImF1c3RyYWxpYSIsIm1vbGRvdmEiLCJyb21hbmlhIiwiY2hpbmEiLCJ0dXJraXllIiwiYmlsbGluZyIsImhvbmdfa29uZyJdLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiaXNzIjoiaHR0cHM6XC9cL2NvZ25pdG8taWRwLmV1LXdlc3QtMS5hbWF6b25hd3MuY29tXC9ldS13ZXN0LTFfd2QyZ29PODdCIiwiY29nbml0bzp1c2VybmFtZSI6IjMwMDViM2NlLTU4OTQtNDQxMy04MDcxLWRmZmRiYTA1NWIyZiIsImF1ZCI6IjZ1NmZidTNrZzBpNnRxcWE1YnR0MDlubTdvIiwiZXZlbnRfaWQiOiI3MWFkNDEzOC0zNjY3LTRlNzEtYTIzNC0wNzc4MTgyZGY1ZmQiLCJ0b2tlbl91c2UiOiJpZCIsImF1dGhfdGltZSI6MTc1NDUwMTYyNiwiZXhwIjoxNzU0NTEyNDI2LCJpYXQiOjE3NTQ1MDE2MjcsImp0aSI6IjQwZjhlNGU2LTFiYjctNDU1OC1iZWI4LTI1ZjYxM2M3ZGMwYSIsImVtYWlsIjoiamJqdzIzQGdtYWlsLmNvbSJ9.Z35Wgsufo0SeqwZTPsjGSiT-Ga8cNvhwWirv6UFuQDSkNlbWlHGlLzCmQ9UudSDNXVBnov6qfIqGMzfUX_NKPoTAcJ1JeX6uknH0JGDbRbw5owec7RDsXeGg_7WktqEwe9qaCH0Vqss37_iRWfxYkB6ed19Lg9j0D7HRm6HDsINKTbF26PEdldj4e48C-uBs8MhSmM0-t5ZJDVgIaxpjtpcqPmDU_DWT5uFdccLTk8HaNeWnl_r3nCCHmUwv-0jllQp5Xq3_x4aCI-aC98Llx47qqzHxxfhxJ_DBDRtmi0Rj_xNMKUQWayQY8lpP9a1c8R0ouyOlN78ai4zbv6BTfg
+
+#########3.
+
+I point it to tiny details or special ideas I want added, things like:
+
+Fix the layout, user takes too much of the table. Actions are not working at all, remove the words and replace with icons
+
+Perfecting button hover states.
+
+Adjusting the spacing between table rows.
+
+Adding subtle animations or micro-interactions.
+
+Fixing small visual bugs or awkward placements.
+
+

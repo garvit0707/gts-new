@@ -1,0 +1,334 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  /* Default theme (Dawn - Light Professional) */
+  :root {
+    --background: 0 0% 93%;
+    --foreground: 221 83% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 93%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 221 83% 20%;
+    --primary: 236 96% 48%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 212 91% 92%;
+    --secondary-foreground: 207 90% 46%;
+    --muted: 207 50% 97%;
+    --muted-foreground: 207 20% 55%;
+    --accent: 207 90% 96%;
+    --accent-foreground: 207 90% 46%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 207 90% 90%;
+    --input: 207 90% 90%;
+    --ring: 207 90% 46%;
+    --radius: 0.5rem;
+    --gradient-primary: linear-gradient(180deg,
+        #A9CFFB,
+        #B4D4F8,
+        #BFD9F6,
+        #CADEF4,
+        #D6E2F1,
+        #E1E7EE,
+        #ECECEC);
+  }
+
+  /* HALO Dawn Theme (Light Professional) */
+  .halo-dawn {
+    --background: 0 0% 93%;
+    --foreground: 221 83% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 93%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 221 83% 20%;
+    --primary: 236 96% 48%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 212 91% 65%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 207 50% 97%;
+    --muted-foreground: 207 20% 25%;
+    --accent: 236 96% 48%;
+    --accent-foreground: 0 0% 100%;
+    --accent-background: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 207 50% 85%;
+    --input: 207 50% 90%;
+    --ring: 207 90% 46%;
+    --gradient-primary: linear-gradient(180deg,
+        #A9CFFB,
+        #B4D4F8,
+        #BFD9F6,
+        #CADEF4,
+        #D6E2F1,
+        #E1E7EE,
+        #ECECEC);
+  }
+
+  /* HALO Night Theme (Dark Mode) */
+  .halo-night {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 228 16% 12%;
+    --card-foreground: 0 0% 93%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 221 83% 20%;
+    --primary: 344 70% 51%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 216 98% 53%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 228 16% 12%;
+    --muted-foreground: 207 25% 85%;
+    --accent: 344 70% 51%;
+    --accent-foreground: 0 0% 100%;
+    --accent-background: 0 0% 100%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 221 39% 25%;
+    --input: 221 39% 25%;
+    --ring: 207 56% 1%;
+    --gradient-primary: linear-gradient(180deg,
+        #000000,
+        #0D0D0D,
+        #1A1A1A,
+        #262626,
+        #333333,
+        #404040,
+        #555555,
+        #6B6B6B,
+        #808080,
+        #A6A6A6,
+        #D9D9D9,
+        #FFFFFF);
+  }
+
+  /* HALO Nexus Theme (Modern Green) */
+  .halo-nexus {
+    --background: 0 0% 100%;
+    --foreground: 221 83% 0%;
+    --card: 0 0% 93%;
+    --card-foreground: 0 0% 93%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 221 83% 20%;
+    --primary: 344 70% 51%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 0%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 93%;
+    --muted-foreground: 207 25% 15%;
+    --accent: 344 70% 51%;
+    --accent-foreground: 0 0% 100%;
+    --accent-background: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 344 70% 81%;
+    --input: 174 50% 90%;
+    --ring: 174 100% 27%;
+    --gradient-primary: linear-gradient(180deg,
+        #DA2A5A,
+        #E05272,
+        #E67A8B,
+        #ECA3A5,
+        #F2CBC0,
+        #F8E3DA,
+        #F1EFEF);
+  }
+
+  /* HALO Legacy Theme (Classic Purple) */
+  .halo-legacy {
+    --background: 0 0% 100%;
+    --foreground: 221 83% 0%;
+    --card: 210 25% 97%;
+    --card-foreground: 0 0% 93%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 221 83% 20%;
+    --primary: 180 78% 44%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 246 97% 74%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 207 50% 97%;
+    --muted-foreground: 231 20% 25%;
+    --accent: 180 78% 44%;
+    --accent-foreground: 0 0% 100%;
+    --accent-background: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 231 30% 85%;
+    --input: 231 30% 90%;
+    --ring: 231 48% 48%;
+    --gradient-primary: linear-gradient(180deg,
+        #18C6C6,
+        #47D2D2,
+        #76DDDD,
+        #A5E9E9,
+        #D2F4F4,
+        #EAFBFB,
+        #FFFFFF);
+  }
+
+  .halo-irish {
+    --background: 0 0% 93%;
+    --foreground: 221 83% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 93%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 221 83% 20%;
+    --primary: 154 77% 33%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 23 92% 60%;
+    --secondary-foreground: 207 90% 46%;
+    --muted: 207 50% 97%;
+    --muted-foreground: 231 20% 25%;
+    --accent: 23 92% 60%;
+    --accent-foreground: 0 0% 100%;
+    --accent-background: 0 0% 0%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 231 30% 85%;
+    --input: 231 30% 90%;
+    --ring: 231 48% 48%;
+    --gradient-primary: linear-gradient(270deg,
+        #F7853C,
+        #FBBE9E,
+        #FDDDD0,
+        #FFFFFF,
+        #C3E9D6,
+        #6ECBA1,
+        #14975F);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* HALO Design System Components */
+@layer components {
+  .magic-header {
+    @apply bg-gradient-to-r from-primary/5 to-accent/5 border border-border rounded-lg p-3 mb-4;
+  }
+
+  .stat-card {
+    @apply transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-pointer;
+  }
+
+  .compact-card {
+    @apply rounded-lg overflow-hidden;
+  }
+
+  .action-btn {
+    @apply relative overflow-hidden transition-all duration-300 font-medium tracking-wide;
+  }
+
+  .action-btn:hover {
+    @apply -translate-y-0.5 shadow-lg;
+  }
+
+  .action-btn:active {
+    @apply translate-y-0 shadow-md;
+  }
+
+  /* Shimmer effect for premium feel */
+  .shimmer::before {
+    @apply absolute inset-0 -translate-x-full skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    content: '';
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%) skewX(-12deg);
+    }
+
+    100% {
+      transform: translateX(200%) skewX(-12deg);
+    }
+  }
+
+  /* Border beam effect */
+  .border-beam::after {
+    @apply absolute bottom-0 left-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent;
+    content: '';
+    width: 100px;
+    animation: border-beam 3s linear infinite;
+  }
+
+  @keyframes border-beam {
+    0% {
+      transform: translateX(-100px);
+    }
+
+    100% {
+      transform: translateX(calc(100vw + 100px));
+    }
+  }
+
+  /* Professional animations */
+  .pop-in {
+    animation: pop-in 0.3s ease-out;
+  }
+
+  @keyframes pop-in {
+    0% {
+      transform: scale(0) rotate(-180deg);
+      opacity: 0;
+    }
+
+    100% {
+      transform: scale(1) rotate(0);
+      opacity: 1;
+    }
+  }
+
+  /* Responsive breakpoints matching HALO style guide */
+  @screen lg {
+    .drawer-desktop {
+      @apply translate-x-0;
+    }
+  }
+
+  .nav-scroller {
+    width: 100%;
+    /* height: 300px; */
+    overflow-y: auto;
+  }
+
+  /* Scrollbar width */
+  .nav-scroller::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  /* Scrollbar track */
+  .nav-scroller::-webkit-scrollbar-track {
+    background: hsl(var(--card));
+    border-radius: 4px;
+  }
+
+  /* Scrollbar handle */
+  .nav-scroller::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 4px;
+  }
+
+  /* Scrollbar handle on hover */
+  .nav-scroller::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--card));
+  }
+
+  /* Firefox support */
+  .nav-scroller {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary)) hsl(var(--card));
+  }
+}

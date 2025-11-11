@@ -1,0 +1,996 @@
+/home/fatboy/development/gts/admin/nuxt3-migration/src/pages/mrv/HAL_IMPLEMENTATION_COMPLIANCE_ANALYSIS.md
+
+reat! I found the files. It looks like there's:
+  1. An original version at /home/fatboy/development/gts/admin/nuxt3-migration/original/src/pages/hal-optimized.vue
+  2. A current version at /home/fatboy/development/gts/admin/nuxt3-migration/src/pages/hal-optimized.vue
+
+
+old awbs new email-templates
+
+until other wise our component name is email-templates , use this in place of default values for future tasks.
+
+
+/model opus
+/sc:analyze --think 
+# ENHANCED REQUIREMENTS DOCUMENTATION FOR VUE COMPONENT MIGRATION
+
+## TASK: Create exhaustive requirements documentation for Vue component migration analysis with precise API discovery
+
+### PARAMETERS:
+- **COMPONENT**: {{component}} (default: email-templates)
+- **COMPONENT_NAME**: {{component_name}} (default: {{component}}.vue)
+- **SOURCE_PATH**: {{source_path}} (default: /home/fatboy/development/gts/admin/front_end)
+- **OUTPUT_DIRECTORY**: {{output_directory}} (default: docs/{{component}})
+- **OUTPUT_NAME**: {{output_name}} (default: {{component}}_requirements.md)
+
+### OBJECTIVE: 
+Perform deep analysis of the original Vue component to capture 100% of functionality, with special emphasis on preserving EXACT API calls. **API calls must work identically in the new system - NO CHANGES to endpoints, methods, or parameters.**
+
+## CRITICAL REQUIREMENT: API PRESERVATION
+**The backend/API layer is NOT being modernized. All API calls must be preserved EXACTLY as they exist in the original code. The ONLY modernization is the frontend Vue/Vuetify upgrade.**
+
+## COMPREHENSIVE ANALYSIS WORKFLOW:
+
+### PHASE 1: Multi-Pass File Analysis
+1. Read the {{component_name}} file from {{source_path}}
+2. Perform initial parse to identify file structure
+3. **CRITICAL**: Scan for API usage patterns:
+   ```javascript
+   // Look for patterns like:
+   this.$api.methodName()
+   this.$api.post()
+   this.$api.get()
+   this.$api.put()
+   this.$api.delete()
+   ```
+4. Create component dependency map by scanning for:
+   - All import statements and their sources
+   - **Special attention to this.$api usage**
+   - API plugin initialization and configuration
+   - Referenced child components in template
+   - Mixins, plugins, and external libraries
+   - Global components and directives used
+   - API client setup (Vue plugins, global properties)
+
+### PHASE 2: Exhaustive Feature Extraction
+
+#### A. TEMPLATE ANALYSIS:
+   - Every HTML element and Vue directive
+   - All v-if/v-show conditional rendering logic
+   - Event handlers (@click, @input, etc.) and their methods
+   - Data binding patterns (v-model, :prop, etc.)
+   - Slot usage and named slots
+   - Dynamic component usage
+   - Custom directive implementations
+   - CSS classes and styling approaches
+
+#### B. SCRIPT DEEP DIVE:
+   - Data properties with initial values and types
+   - All computed properties with dependencies
+   - Every method with input parameters and return values
+   - Watcher implementations and trigger conditions
+   - Lifecycle hooks and their specific implementations
+   - Props definitions with validation rules
+   - Emitted events and payload structures
+   - Vuex/store integration patterns
+
+#### C. API COMPREHENSIVE MAPPING - ENHANCED SECTION:
+
+**C.1 Vue API Plugin Analysis (CRITICAL)**
+1. **For EVERY instance of this.$api usage**:
+   - Document the complete method call
+   - Capture all parameters passed
+   - Identify the context of the call
+   - Look for API configuration in:
+     - Main.js or app initialization
+     - Plugin installations
+     - Global mixins
+     - Prototype extensions
+
+2. **API Call Pattern Recognition**:
+   ```javascript
+   // Look for these EXACT patterns in component:
+   this.$api.util.doAwbLookup(params)
+   this.$api.util.someMethod(data)
+   this.$api.shipping.createLabel(payload)
+   this.$api.billing.processInvoice(invoice)
+   
+   // Document the COMPLETE call including:
+   - The full chain: this.$api.category.methodName
+   - All parameters passed
+   - Any chained promises or async/await
+   - These calls must be preserved EXACTLY in the new code
+   ```
+
+3. **For EACH this.$api call discovered**:
+   - **Line Number**: Where the call appears in component
+   - **Context**: Which component method contains it
+   - **EXACT API Call**: The complete this.$api.category.methodName syntax
+   - **Parameters**: Exactly as passed (preserve parameter names and structure)
+   - **Response Handling**: How the response is used
+   - **Error Handling**: Catch blocks or error callbacks
+   - **PRESERVATION NOTE**: This exact call must work in the modernized component
+
+**C.2 Global API Configuration Discovery**:
+   - Locate where this.$api is defined:
+     ```javascript
+     // Check main.js or plugins:
+     Vue.prototype.$api = {
+       baseURL: 'https://dev-http-admin.gtspremium.com',
+       post: function(endpoint, data) { ... }
+     }
+     
+     // Or plugin installation:
+     Vue.use(ApiPlugin, { baseURL: '...' })
+     ```
+   - Document base URL configuration
+   - Map custom API methods
+   - Identify interceptors or middleware
+
+**C.3 Method-to-API Mapping**:
+   - Create a map of component methods to this.$api calls:
+     ```
+     methodName() {
+       - Line 125: this.$api.post('/awbLookup', { awb: this.awbNumber })
+       - HTTP Method: POST
+       - Endpoint: /awbLookup
+       - Full URL: https://dev-http-admin.gtspremium.com/awbLookup
+       - Payload: { awb: string }
+       - Response handling: Sets this.awbData
+     }
+     ```
+
+**C.4 API Documentation Format**:
+   ```markdown
+   ### API: [Descriptive Name]
+   - **Component Method**: methodName()
+   - **Line Number**: 245
+   - **EXACT API Call**: this.$api.util.doAwbLookup(awbData)
+   - **Parameters**:
+     ```javascript
+     awbData = {
+       awb: this.awbNumber,
+       includeHistory: true
+     }
+     ```
+   - **Response Handling**:
+     ```javascript
+     // Line 246-248
+     .then(response => {
+       this.awbData = response.data;
+       this.loading = false;
+     })
+     ```
+   - **Error Handling**:
+     ```javascript
+     // Line 249-251
+     .catch(error => {
+       this.handleError(error);
+       this.loading = false;
+     })
+     ```
+   - **MIGRATION REQUIREMENT**: This exact API call must be preserved in the new component
+   - **DO NOT CHANGE**: The API endpoint, method, or parameters
+   ```
+
+#### D. BUSINESS LOGIC DOCUMENTATION:
+   - User workflow paths through the component
+   - Data validation rules and error messages
+   - Permission and authorization checks
+   - State transitions and side effects
+   - Integration points with other components
+   - External service dependencies
+
+### PHASE 3: Enhanced Dependency Chain Analysis
+1. **API Plugin/Configuration Analysis**:
+   - Locate where this.$api is defined/configured
+   - Find main.js or plugin files that set up the API
+   - Document the base URL configuration
+   - Map all custom API methods available
+   - Identify any interceptors or middleware
+   - Check for environment-specific configurations
+
+2. **Component Communication**:
+   - Document component communication patterns
+   - Map data flow between parent and children
+   - Identify shared state and event bubbling
+   - Document any global state dependencies
+
+3. **API Client Configuration**:
+   - Locate this.$api setup and configuration
+   - Document how this.$api is made available (Vue.prototype, plugin, mixin)
+   - Identify environment variables for API URLs
+   - Map request/response interceptors
+   - Document authentication setup
+
+### PHASE 4: Edge Case and Error Handling Documentation
+1. All try/catch blocks and error scenarios
+2. Loading states and empty data handling
+3. Network failure recovery patterns
+4. User input validation and sanitization
+5. Browser compatibility considerations
+6. **API-specific error handling**:
+   - 400 Bad Request handling
+   - 401 Unauthorized handling
+   - 404 Not Found handling
+   - 500 Server Error handling
+   - Network timeout handling
+
+### PHASE 5: API Preservation Checklist
+**MANDATORY CHECKS**:
+- [ ] All this.$api calls have been found and documented EXACTLY
+- [ ] Each API call includes the complete chain (e.g., this.$api.util.doAwbLookup)
+- [ ] NO modifications or modernizations suggested for API calls
+- [ ] Parameters are documented exactly as passed
+- [ ] The this.$api configuration/setup has been located
+- [ ] Verified that this.$api will be available in Vue 3 context
+- [ ] Response handling is documented to ensure data compatibility
+- [ ] Error handling patterns are preserved
+- [ ] NO RESTful "improvements" or endpoint changes suggested
+- [ ] API calls marked as "MUST PRESERVE EXACTLY"
+
+## QUALITY ASSURANCE CHECKLIST:
+- [ ] Every line of code has been analyzed
+- [ ] All methods have documented purposes and signatures  
+- [ ] **Every API call is traced from component → service → HTTP request**
+- [ ] **All service files are read and documented**
+- [ ] **HTTP methods match original code exactly**
+- [ ] All component relationships are mapped
+- [ ] Edge cases and error scenarios are covered
+- [ ] No TODO comments or incomplete features missed
+- [ ] All external dependencies are identified
+- [ ] Performance considerations are noted
+
+## DOCUMENTATION STRUCTURE:
+1. **Executive Summary**
+2. **Component Architecture Overview**
+3. **Complete Feature Inventory** (numbered list)
+4. **API Endpoint Documentation** 
+   - Service file analysis
+   - Complete endpoint inventory
+   - Method-to-API mapping
+   - CURL examples for each endpoint
+   - Original vs. suggested modern patterns
+5. **Data Flow Diagrams** (text-based)
+6. **Component Interaction Map**
+7. **Business Logic Workflows**
+8. **Error Handling Matrix**
+9. **Dependencies and External Integrations**
+10. **Migration Complexity Assessment**
+11. **API Migration Guide**
+    - Original endpoints vs. recommended RESTful endpoints
+    - HTTP method corrections (POST → GET where appropriate)
+    - URL structure modernization suggestions
+
+## CRITICAL API ANALYSIS INSTRUCTIONS:
+1. **PRESERVE all this.$api calls EXACTLY as written** - no modernization
+2. **DOCUMENT the complete API call chain** - this.$api.util.doAwbLookup
+3. **CAPTURE exact parameter names and structures** - preserve as-is
+4. **NO SUGGESTIONS for RESTful changes** - backend is not changing
+5. **FIND where this.$api is configured** - to ensure availability in new system
+6. **MAP every API call with line numbers** - for verification
+7. **ENSURE the new component can make identical calls** - no modifications
+8. **TREAT API calls as immutable contracts** - they must work exactly the same
+
+## OUTPUT REQUIREMENTS:
+- Save comprehensive documentation as "{{output_name}}" in {{output_directory}} folder
+- Include line-by-line code references for API calls
+- **List every this.$api call EXACTLY as written**
+- **NO API modernization suggestions** - backend is not changing
+- **Include verification that this.$api will be available in new system**
+- Flag any deprecated Vue/Vuetify patterns (frontend only)
+- Estimate modernization effort for frontend components only
+- **Include code snippets showing exact this.$api usage to preserve**
+
+## VERIFICATION STEP:
+Before completing, perform final check:
+- Count total methods in original vs documented methods
+- **Count all this.$api calls in component**
+- **Verify each this.$api call is documented with line number**
+- **Confirm HTTP method matches the actual this.$api.method used**
+- **Validate endpoint paths are exactly as written in code**
+- Confirm all template directives are documented
+- **Cross-check: component methods → this.$api calls → full URLs**
+
+## EXAMPLE API DOCUMENTATION:
+```markdown
+### API: AWB Lookup
+- **Component Method**: lookupAWB()
+- **Line Number**: 245
+- **Original Implementation**:
+  ```javascript
+  // In component at line 245:
+  async lookupAWB() {
+    try {
+      const response = await this.$api.util.doAwbLookup({ 
+        awb: this.awbNumber,
+        includeHistory: true 
+      });
+      this.awbData = response.data;
+    } catch (error) {
+      this.handleError(error);
+    }
+  }
+  ```
+- **EXACT API Call**: this.$api.util.doAwbLookup(params)
+- **Parameters**: 
+  ```javascript
+  {
+    awb: this.awbNumber,  // string from v-model
+    includeHistory: true   // boolean flag
+  }
+  ```
+- **Response Structure**: 
+  ```javascript
+  response.data = {
+    trackingInfo: {...},
+    history: [...],
+    status: "delivered"
+  }
+  ```
+- **CRITICAL**: This exact API call (this.$api.util.doAwbLookup) must be available and work identically in the modernized component. NO CHANGES to the API method or parameters.
+```
+
+## IMPORTANT: NO API MODERNIZATION
+The backend API is NOT being updated. All this.$api calls must be preserved exactly as they exist. The modernization is ONLY for:
+- Vue 2 → Vue 3 syntax
+- Vuetify 2 → Vuetify 3 components
+- Options API → Composition API
+- Component structure and organization
+
+The API layer (this.$api) must remain unchanged and fully functional.
+
+## DELIVERABLE: 
+Complete {{output_name}} with 100% feature coverage guarantee, including comprehensive API analysis with exact HTTP methods and endpoints as implemented in the original code, then confirm completion and await next commands.
+
+-------------------------------------------------
+
+
+
+
+
+
+
+
+Step 2.
+
+
+
+/model sonnet
+/sc:implement --think --plan 
+
+# ENHANCED GAP ANALYSIS FOR VUE COMPONENT MODERNIZATION
+
+## TASK: Conduct exhaustive requirements gap analysis ensuring 100% functionality preservation
+
+### PARAMETERS:
+- **COMPONENT_NAME**: {{component_name}} (default: use our current default)
+- **REQUIREMENTS_FILE**: {{requirements_file}} (default: /home/fatboy/development/gts/admin/front_end/docs/{{component_name}}/{{component_name}}.md)
+- **MODERNIZED_FILE**: {{modernized_file}} (default: {{component_name}}.vue)
+- **MODERNIZED_PATH**: {{modernized_path}} (default: current working directory)
+- **OUTPUT_DIRECTORY**: {{output_directory}} (default: /home/fatboy/development/gts/admin/front_end/docs/{{component_name}})
+- **OUTPUT_FILE**: {{output_file}} (default: {{component_name}}_gap_analysis.md)
+
+### OBJECTIVE: 
+Perform forensic-level comparison between original requirements and modernized implementation to ensure 100% functionality preservation while modernizing ONLY the frontend framework (Vue 2→3, Vuetify 2→3).
+
+### CRITICAL PRINCIPLE: 
+**Backend functionality, especially API calls, must remain EXACTLY as documented in requirements. NO API modifications allowed.**
+
+## PREREQUISITES:
+- Requirements document: {{requirements_file}} (source of truth for ALL functionality)
+- Modernized implementation: {{modernized_file}} at {{modernized_path}}
+- Original API patterns documented (e.g., this.$api.util.doAwbLookup)
+- Clear understanding that ONLY frontend is being modernized
+
+## ENHANCED GAP ANALYSIS WORKFLOW:
+
+### PHASE 1: Comprehensive Data Loading and Parsing
+1. Load {{requirements_file}} and parse into structured format
+2. Read {{modernized_file}} from {{modernized_path}}
+3. Create detailed requirement-to-implementation mapping
+4. **Extract ALL API calls from requirements document**
+5. **Build API preservation checklist**
+
+### PHASE 2: Multi-Dimensional Gap Analysis with API Priority
+
+#### A. API IMPLEMENTATION VERIFICATION (HIGHEST PRIORITY):
+**Every API call must work EXACTLY as in original system**
+
+For each documented API call:
+- **✅ EXACT MATCH**: API call preserved exactly (e.g., this.$api.util.doAwbLookup)
+- **❌ MODIFIED**: API call changed in ANY way (CRITICAL FAILURE)
+- **❌ MISSING**: API call not found in modernized code
+- **❌ DIFFERENT PARAMS**: Parameters changed from original
+- **❌ DIFFERENT HANDLING**: Response handling altered
+
+**API Verification Checklist**:
+```markdown
+| Original API Call | Line # | Modernized Implementation | Status | Issue |
+|-------------------|---------|--------------------------|---------|--------|
+| this.$api.util.doAwbLookup({awb: value}) | 245 | [exact match or deviation] | ✅/❌ | [details] |
+```
+
+**Critical API Rules**:
+1. NO changing HTTP methods (POST stays POST)
+2. NO changing endpoints (/awbLookup stays /awbLookup)
+3. NO changing parameter names or structure
+4. NO "RESTful improvements" 
+5. this.$api must be available and configured identically
+
+#### B. FEATURE-BY-FEATURE AUDIT:
+For each documented feature:
+- **✅ FULLY IMPLEMENTED**: 100% feature parity with correct behavior
+- **⚠️ PARTIALLY IMPLEMENTED**: Core function exists but missing edge cases
+- **❌ NOT IMPLEMENTED**: Feature completely absent
+- **🔄 INCORRECTLY IMPLEMENTED**: Feature exists but behaves differently
+- **🆕 NEWLY ADDED**: Features not in original requirements
+- **🚫 BREAKING CHANGE**: Functionality that worked before now broken
+
+#### C. FRONTEND MODERNIZATION VERIFICATION:
+**Allowed Changes (Vue 2→3, Vuetify 2→3)**:
+- **✅ Options API → Composition API**: Properly converted
+- **✅ Vuetify 2 → Vuetify 3 components**: Correctly migrated
+- **✅ Lifecycle hooks**: Updated to Vue 3 equivalents
+- **✅ v-model updates**: Using Vue 3 syntax
+- **✅ Slot syntax**: Updated to v-slot
+- **⚠️ Breaking changes**: Document any Vue 3 incompatibilities
+
+**NOT Allowed Changes**:
+- **❌ API endpoint modifications**
+- **❌ Backend integration changes**
+- **❌ Business logic alterations**
+- **❌ Data structure modifications**
+
+#### D. BUSINESS LOGIC PRESERVATION:
+- **Exact workflow preservation**: Step-by-step verification
+- **Data validation rules**: Must match exactly
+- **Conditional logic**: All branches preserved
+- **State management**: Same data flow
+- **Error handling**: Identical error scenarios
+- **User permissions**: Same authorization logic
+
+#### E. COMPONENT FUNCTIONALITY ANALYSIS:
+- **Props interface**: Compatible with parent components
+- **Event emissions**: Same event names and payloads
+- **Computed properties**: Identical logic
+- **Watchers**: Same triggers and behaviors
+- **Methods**: All methods present and functional
+- **Data properties**: Same structure and defaults
+
+### PHASE 3: Critical Functionality Validation
+
+#### 3.1 API Integration Testing Plan
+For each API call:
+```markdown
+### API: [Name]
+- **Original**: this.$api.category.method(params)
+- **Modernized**: [Must be identical]
+- **Test**: 
+  - [ ] Call executes successfully
+  - [ ] Parameters match exactly
+  - [ ] Response handling unchanged
+  - [ ] Error handling preserved
+- **Status**: PASS/FAIL
+```
+
+#### 3.2 Feature Functionality Matrix
+```markdown
+| Feature | Original Behavior | Modernized Behavior | Status | Action Required |
+|---------|------------------|---------------------|---------|-----------------|
+| AWB Lookup | Calls this.$api.util.doAwbLookup | [actual implementation] | ✅/❌ | [if failed, exact fix needed] |
+```
+
+### PHASE 4: Gap Categorization and Risk Assessment
+
+#### Priority Levels:
+- **P0 - CRITICAL (Breaks Production)**:
+  - Any API call modification
+  - Missing core functionality
+  - Breaking changes in business logic
+  - Data loss scenarios
+
+- **P1 - HIGH (Major Feature Impact)**:
+  - Important features missing
+  - Workflow disruptions
+  - Performance degradations
+
+- **P2 - MEDIUM (User Experience Impact)**:
+  - UI inconsistencies
+  - Missing validations
+  - Minor feature gaps
+
+- **P3 - LOW (Nice to Have)**:
+  - Style improvements
+  - Code optimization
+  - Documentation updates
+
+### PHASE 5: Remediation Planning
+
+#### For Each Gap:
+1. **Exact Fix Required**: Specific code changes needed
+2. **No API Modifications**: Ensure fix doesn't change API calls
+3. **Testing Requirements**: How to verify fix
+4. **Risk Assessment**: Impact if not fixed
+5. **Implementation Order**: Dependencies and sequence
+
+## ENHANCED OUTPUT STRUCTURE:
+
+### 1. **EXECUTIVE SUMMARY**
+- **Functionality Preservation**: X% (MUST BE 100% for production)
+- **API Compatibility**: X% (MUST BE 100%)
+- **Critical Gaps**: List of P0 issues
+- **Go/No-Go Recommendation**: Based on gaps
+
+### 2. **API COMPATIBILITY REPORT**
+```markdown
+## API Compatibility Status: [PASS/FAIL]
+
+### Summary:
+- Total API Calls in Requirements: X
+- Correctly Preserved: X
+- Modified/Missing: X (MUST BE 0)
+
+### Detailed API Analysis:
+[Table of every API call with status]
+```
+
+### 3. **FUNCTIONALITY GAP MATRIX**
+```markdown
+| ID | Requirement | Implementation | Gap Type | Priority | Fix Required |
+|----|-------------|----------------|----------|----------|--------------|
+| 1  | API: this.$api.util.doAwbLookup | Missing | NOT IMPLEMENTED | P0 | Add exact API call |
+```
+
+### 4. **FRONTEND MODERNIZATION ASSESSMENT**
+- Vue 3 migration completeness
+- Vuetify 3 component updates
+- Composition API adoption
+- TypeScript integration (if applicable)
+
+### 5. **CRITICAL ISSUES REQUIRING IMMEDIATE ACTION**
+1. **Broken API Calls**: [List with exact fixes]
+2. **Missing Core Features**: [List with implementation plan]
+3. **Business Logic Deviations**: [List with corrections]
+
+### 6. **REMEDIATION ROADMAP**
+```markdown
+## Phase 1: Critical Fixes (Before ANY deployment)
+- [ ] Fix API call: this.$api.util.doAwbLookup (lines X-Y)
+- [ ] Restore missing validation logic (lines A-B)
+
+## Phase 2: High Priority Fixes
+- [ ] Complete feature X implementation
+- [ ] Fix workflow Y
+
+## Phase 3: Medium Priority
+- [ ] UI consistency updates
+- [ ] Performance optimizations
+```
+
+### 7. **TESTING CHECKLIST**
+- [ ] All API calls tested and working
+- [ ] Business workflows validated
+- [ ] Data integrity verified
+- [ ] Error scenarios handled
+- [ ] Performance benchmarks met
+
+## VALIDATION CHECKLIST:
+- [ ] **Every API call from requirements is preserved EXACTLY**
+- [ ] **NO backend modifications attempted**
+- [ ] All business logic intact
+- [ ] Component interfaces compatible
+- [ ] User workflows unchanged
+- [ ] Error handling preserved
+- [ ] Performance acceptable
+- [ ] Security maintained
+
+## CRITICAL SUCCESS CRITERIA:
+- **100% API compatibility** (non-negotiable)
+- **100% business logic preservation**
+- **Zero regression in functionality**
+- **All core features operational**
+- **No data loss scenarios**
+
+## OUTPUT REQUIREMENTS:
+- Save comprehensive gap analysis as "{{output_file}}" in "{{output_directory}}"
+- **Highlight any API modifications as P0 CRITICAL**
+- Provide exact code fixes for all gaps
+- Include line-by-line corrections needed
+- Generate deployment readiness assessment
+- Create rollback plan if gaps exist
+
+## DELIVERABLE: 
+Complete {{output_file}} with:
+1. Clear GO/NO-GO recommendation
+2. If NO-GO: Exact fixes required for each gap
+3. If GO: Confirmation of 100% functionality preservation
+4. Executive summary focusing on API compatibility and critical gaps
+
+**Remember: The goal is frontend modernization ONLY. Backend/API functionality must remain untouched.**
+
+
+
+
+
+
+
+
+
+
+--------------------------------------------------------------------------------------------
+
+
+
+/sc:implement --think 
+
+# BULLETPROOF IMPLEMENTATION PHASE
+
+PARAMETERS:
+### PARAMETERS:
+- COMPONENT_NAME: {{component_name}} (default: use our current default)
+- GAP_ANALYSIS: {{gap_analysis}} (default: /home/fatboy/development/gts/admin/front_end/docs/{{component_name}}/{{component_name}}_gap_analysis.md)
+
+## TASK: Implement Complete Modernization with Comprehensive Testing & Quality Assurance
+**OBJECTIVE**: Build a fully-functional, thoroughly-tested modernized implementation following established design practices, compliance requirements, and modern Vue 3/Vuetify 3 patterns with 100% feature coverage.
+
+## REQUIRED MCP TOOLS
+- **context7**: Research Vue 3 and Vuetify 3 best practices and features
+- **playwright**: Create and execute comprehensive test suite
+- **Standard file operations**: Reading design standards and compliance analysis
+- **Code validation tools**: Linting, type checking, and security scanning
+
+## IMPLEMENTATION WORKFLOW
+
+### PHASE 1: Research and Requirements Validation
+#### 1.1 Research Using context7 MCP
+- [ ] Vue 3 Composition API best practices and patterns
+- [ ] Vuetify 3 component patterns, theming, and customization
+- [ ] Modern state management (Pinia/Vuex 4) approaches
+- [ ] WCAG 2.1 AA accessibility standards for Vue/Vuetify
+- [ ] Performance optimization techniques and metrics
+- [ ] Security best practices for Vue applications
+- [ ] Testing strategies for Vue 3 components
+
+#### 1.2 Document Analysis
+- [ ] Read and analyze "halo_design_best_practices" document
+- [ ] Review {{GAP_ANALYSIS}} document
+- [ ] Validate all functional requirements are documented
+- [ ] Create feature checklist from requirements
+- [ ] Identify critical user journeys for testing
+
+#### 1.3 Pre-Implementation Checklist
+- [ ] All features from requirements are mapped
+- [ ] Design tokens and component library documented
+- [ ] API endpoints and data contracts defined
+- [ ] Performance benchmarks established
+- [ ] Security requirements identified
+
+### PHASE 2: Comprehensive Implementation
+#### 2.1 Core Architecture Setup
+```
+- [ ] Vue 3 project structure with proper module organization
+- [ ] Vuetify 3 theme configuration matching design system
+- [ ] State management setup (Pinia/Vuex 4)
+- [ ] Router configuration with guards
+- [ ] API client with interceptors and error handling
+- [ ] Environment configuration management
+```
+
+#### 2.2 Feature Implementation Checklist
+**Authentication & Authorization**
+- [ ] Login/logout functionality
+- [ ] Session management
+- [ ] Role-based access control
+- [ ] Token refresh mechanism
+- [ ] Security headers implementation
+
+**Core Business Features** (customize based on your app)
+- [ ] Feature 1: [Specific functionality]
+  - [ ] UI components
+  - [ ] Business logic
+  - [ ] API integration
+  - [ ] Error handling
+  - [ ] Loading states
+  - [ ] Success/failure feedback
+- [ ] Feature 2: [Specific functionality]
+  - [ ] [Repeat sub-items as above]
+- [ ] Feature N: [Continue for all features]
+
+**UI/UX Implementation**
+- [ ] All screens from design mockups
+- [ ] Responsive breakpoints (mobile, tablet, desktop)
+- [ ] Dark/light theme support
+- [ ] Loading skeletons and placeholders
+- [ ] Error boundary components
+- [ ] Toast/snackbar notifications
+- [ ] Modal dialogs and confirmations
+
+**Data Management**
+- [ ] API integration layer
+- [ ] Data validation and sanitization
+- [ ] Caching strategy implementation
+- [ ] Offline capability (if required)
+- [ ] Real-time updates (WebSocket/SSE if needed)
+
+**Cross-Cutting Concerns**
+- [ ] Global error handling
+- [ ] Logging and monitoring integration
+- [ ] Performance monitoring
+- [ ] Analytics integration
+- [ ] Internationalization (i18n)
+- [ ] Accessibility features
+
+### PHASE 3: Comprehensive Testing Strategy
+
+#### 3.1 Test Suite Architecture
+```typescript
+// Test Categories Structure
+tests/
+├── unit/
+│   ├── components/
+│   ├── composables/
+│   ├── stores/
+│   └── utils/
+├── integration/
+│   ├── api/
+│   ├── features/
+│   └── workflows/
+├── e2e/
+│   ├── smoke/
+│   ├── regression/
+│   └── user-journeys/
+└── performance/
+    ├── load-time/
+    ├── runtime/
+    └── memory/
+```
+
+#### 3.2 Unit Testing (Jest/Vitest)
+- [ ] Component testing
+  - [ ] Props validation
+  - [ ] Event emissions
+  - [ ] Computed properties
+  - [ ] Methods and composables
+  - [ ] Slot content
+- [ ] Store testing
+  - [ ] State mutations
+  - [ ] Actions and effects
+  - [ ] Getters
+- [ ] Utility function testing
+- [ ] API client testing with mocks
+
+#### 3.3 Integration Testing
+- [ ] API endpoint integration
+- [ ] Component integration workflows
+- [ ] Store and component interaction
+- [ ] Router navigation flows
+- [ ] Authentication flows
+
+#### 3.4 E2E Testing with Playwright
+**Smoke Tests** (Critical Path - Run on every commit)
+- [ ] Application loads successfully
+- [ ] Login/logout flow works
+- [ ] Main navigation functional
+- [ ] Core features accessible
+
+**Feature Tests** (Run on PR/merge)
+- [ ] Each feature has complete E2E coverage
+- [ ] Happy path scenarios
+- [ ] Error scenarios
+- [ ] Edge cases
+- [ ] Data validation
+
+**User Journey Tests**
+- [ ] Complete workflows from start to finish
+- [ ] Multi-step processes
+- [ ] Cross-feature interactions
+
+**Cross-Browser Testing**
+- [ ] Chrome/Edge (latest)
+- [ ] Firefox (latest)
+- [ ] Safari (latest)
+- [ ] Mobile browsers
+
+**Accessibility Testing**
+- [ ] Keyboard navigation
+- [ ] Screen reader compatibility
+- [ ] Color contrast validation
+- [ ] ARIA labels and roles
+- [ ] Focus management
+
+**Performance Testing**
+- [ ] Page load times < 3s
+- [ ] Time to Interactive < 5s
+- [ ] First Contentful Paint < 1.5s
+- [ ] Bundle size limits
+- [ ] Memory leak detection
+
+#### 3.5 Test Execution Matrix
+```
+| Test Type        | Frequency      | Coverage Target | Blocking? |
+|-----------------|----------------|-----------------|-----------|
+| Unit Tests      | Every commit   | 80%+           | Yes       |
+| Integration     | Every PR       | 70%+           | Yes       |
+| E2E Smoke       | Every commit   | Critical paths  | Yes       |
+| E2E Full        | Every PR       | All features    | Yes       |
+| Performance     | Daily          | Benchmarks      | No        |
+| Accessibility   | Every PR       | WCAG 2.1 AA    | Yes       |
+| Security        | Weekly         | OWASP Top 10   | Yes       |
+```
+
+### PHASE 4: Quality Assurance & Validation
+
+#### 4.1 Code Quality Checks
+- [ ] ESLint validation (no errors)
+- [ ] TypeScript compilation (no errors)
+- [ ] Prettier formatting
+- [ ] Import sorting and optimization
+- [ ] Dead code elimination
+- [ ] Bundle size analysis
+
+#### 4.2 Security Validation
+- [ ] Dependency vulnerability scan
+- [ ] OWASP security checklist
+- [ ] Content Security Policy headers
+- [ ] XSS prevention measures
+- [ ] CSRF protection
+- [ ] Input sanitization
+
+#### 4.3 Performance Validation
+- [ ] Lighthouse scores (90+ for all metrics)
+- [ ] Bundle size within limits
+- [ ] No memory leaks detected
+- [ ] Smooth animations (60 FPS)
+- [ ] Efficient re-renders
+
+#### 4.4 Compliance Verification
+- [ ] Design system compliance (100%)
+- [ ] Accessibility compliance (WCAG 2.1 AA)
+- [ ] Browser compatibility verified
+- [ ] Responsive design validated
+- [ ] Internationalization ready
+
+### PHASE 5: Documentation and Deployment Preparation
+
+#### 5.1 Technical Documentation
+- [ ] Architecture overview
+- [ ] Component documentation
+- [ ] API documentation
+- [ ] State management guide
+- [ ] Deployment guide
+- [ ] Environment configuration guide
+
+#### 5.2 Testing Documentation
+- [ ] Test strategy document
+- [ ] Test execution results
+- [ ] Coverage reports (with badges)
+- [ ] Performance benchmarks
+- [ ] Known issues and limitations
+
+#### 5.3 User Documentation
+- [ ] User guides for each feature
+- [ ] Admin configuration guide
+- [ ] Troubleshooting guide
+- [ ] FAQ documentation
+
+#### 5.4 Deployment Artifacts
+- [ ] Production build created
+- [ ] Environment variables documented
+- [ ] Docker configuration (if applicable)
+- [ ] CI/CD pipeline configuration
+- [ ] Rollback procedures
+
+## QUALITY GATES (All Must Pass)
+
+### Gate 1: Functionality
+- ✓ 100% of requirements implemented
+- ✓ All user stories completed
+- ✓ Feature parity with specifications
+
+### Gate 2: Testing
+- ✓ Unit test coverage ≥ 80%
+- ✓ Integration test coverage ≥ 70%
+- ✓ All E2E tests passing
+- ✓ No critical or high-severity bugs
+- ✓ Performance benchmarks met
+
+### Gate 3: Code Quality
+- ✓ Zero linting errors
+- ✓ Zero TypeScript errors
+- ✓ Code review approved
+- ✓ No security vulnerabilities
+
+### Gate 4: Compliance
+- ✓ Design system compliance 100%
+- ✓ WCAG 2.1 AA compliant
+- ✓ Cross-browser compatible
+- ✓ Responsive on all devices
+
+### Gate 5: Documentation
+- ✓ All documentation complete
+- ✓ Deployment guide tested
+- ✓ Knowledge transfer complete
+
+## DELIVERABLES
+
+1. **Source Code**
+   - Complete Vue 3/Vuetify 3 application
+   - All features implemented and tested
+   - Clean, maintainable code structure
+
+2. **Test Suite**
+   - Comprehensive Playwright E2E tests
+   - Unit and integration tests
+   - Performance test suite
+   - Test execution reports
+
+3. **Documentation Package**
+   - Technical documentation
+   - User documentation
+   - API documentation
+   - Deployment guides
+
+4. **Quality Reports**
+   - Test coverage reports
+   - Performance metrics
+   - Accessibility audit
+   - Security scan results
+   - Design compliance report
+
+5. **Deployment Package**
+   - Production-ready build
+   - Configuration templates
+   - CI/CD pipeline scripts
+   - Monitoring setup
+
+## IMPLEMENTATION CHECKLIST TEMPLATE
+
+```markdown
+## Feature: [Feature Name]
+### Requirements
+- [ ] Requirement 1
+- [ ] Requirement 2
+- [ ] Requirement N
+
+### Implementation
+- [ ] UI Components created
+- [ ] Business logic implemented
+- [ ] API integration complete
+- [ ] Error handling added
+- [ ] Loading states implemented
+- [ ] Accessibility features added
+
+### Testing
+- [ ] Unit tests written
+- [ ] Integration tests written
+- [ ] E2E tests written
+- [ ] Manual testing completed
+- [ ] Edge cases covered
+
+### Documentation
+- [ ] Code comments added
+- [ ] README updated
+- [ ] User guide created
+- [ ] API docs updated
+
+### Review
+- [ ] Code review passed
+- [ ] Design review passed
+- [ ] QA sign-off received
+```
+
+## SUCCESS CRITERIA
+- Zero critical bugs in production
+- All features working as specified
+- Performance targets achieved
+- User acceptance testing passed
+- Deployment successful on first attempt
+
+## OUTPUT
+All files saved to working directory with:
+- Implementation summary report
+- Test execution results
+- Coverage reports
+- Compliance verification
+- Deployment readiness checklist

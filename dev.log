@@ -1,0 +1,384 @@
+
+> gts-admin-nuxt3@1.0.0 dev
+> nuxt dev
+
+[nuxi] Nuxt 3.17.5 with Nitro 2.12.4
+[get-port] Unable to find an available port (tried 3000 on host "localhost"). Using alternative port 3001.
+
+  ➜ Local:    http://localhost:3001/
+  ➜ Network:  use --host to expose
+
+  ➜ DevTools: press Shift + Alt + D in the browser (v2.6.2)
+
+✔ Vite client built in 25ms
+✔ Vite server built in 1485ms
+[nitro] ✔ Nuxt Nitro server built in 580ms
+ℹ Vite client warmed up in 2ms
+ℹ Vite server warmed up in 7435ms
+ℹ page reload virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Fmiddleware.mjs
+✔ Vite server hmr 9 files in 52.213ms
+ℹ hmr update /pages/test-menu.vue, /pages/test-menu.vue?macro=true, /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs
+ℹ hmr update /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs
+✔ Vite server hmr 11 files in 128.579ms
+ℹ hmr update /pages/test-menu.vue, /pages/test-menu.vue?macro=true, /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs
+ℹ hmr update /pages/test-menu.vue, /pages/test-menu.vue?macro=true, /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs (x2)
+
+ ERROR  Internal server error: Invalid end tag.
+  Plugin: vite:vue
+  File: /home/fatboy/development/gts/admin/nuxt3-migration/src/pages/test-menu.vue:99:3
+  97 |        </v-card-text>
+  98 |      </v-card>
+  99 |    </div>
+     |     ^
+  100|  </template>
+  101|  
+      at createCompilerError (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:1364:17)
+      at emitError (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:2949:5)
+      at Object.onclosetag (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:2318:9)
+      at Tokenizer.stateInClosingTagName (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:785:16)
+      at Tokenizer.parse (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:1143:16)
+      at Object.baseParse (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:2988:13)
+      at Object.parse (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-dom/dist/compiler-dom.cjs.js:907:23)
+      at Object.parse$1 [as parse] (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:1794:24)
+      at createDescriptor (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/@vitejs/plugin-vue/dist/index.mjs:71:43)
+      at handleHotUpdate (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/@vitejs/plugin-vue/dist/index.mjs:2198:26)
+
+
+ ERROR  Internal server error: Invalid end tag.
+  Plugin: vite:vue
+  File: /home/fatboy/development/gts/admin/nuxt3-migration/src/pages/test-menu.vue:99:3
+  97 |        </v-card-text>
+  98 |      </v-card>
+  99 |    </div>
+     |     ^
+  100|  </template>
+  101|  
+      at createCompilerError (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:1364:17)
+      at emitError (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:2949:5)
+      at Object.onclosetag (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:2318:9)
+      at Tokenizer.stateInClosingTagName (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:785:16)
+      at Tokenizer.parse (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:1143:16)
+      at Object.baseParse (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:2988:13)
+      at Object.parse (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-dom/dist/compiler-dom.cjs.js:907:23)
+      at Object.parse$1 [as parse] (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:1794:24)
+      at createDescriptor (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/@vitejs/plugin-vue/dist/index.mjs:71:43)
+      at handleHotUpdate (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/@vitejs/plugin-vue/dist/index.mjs:2198:26) (x2)
+
+
+ ERROR  Pre-transform error: Invalid end tag.
+  Plugin: vite:vue
+  File: /home/fatboy/development/gts/admin/nuxt3-migration/src/pages/test-menu.vue:99:3
+  97 |        </v-card-text>
+  98 |      </v-card>
+  99 |    </div>
+     |     ^
+  100|  </template>
+  101|  
+
+ℹ hmr update /pages/test-menu.vue, /pages/test-menu.vue?macro=true, /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs
+✔ Vite server hmr 11 files in 158.635ms
+WARN  [Vue Router warn]: No match found for location with path "/orders/create"
+WARN  [Vue Router warn]: No match found for location with path "/appointments"
+WARN  [Vue Router warn]: No match found for location with path "/reports"
+WARN  [Vue Router warn]: No match found for location with path "/orders/create"
+WARN  [Vue Router warn]: No match found for location with path "/appointments"
+WARN  [Vue Router warn]: No match found for location with path "/reports"
+ℹ hmr update /pages/test-menu.vue?macro=true, /pages/test-menu.vue, /pages/test-menu.vue?direct&vue&type=style&index=0&scoped=58400740&lang.css, /pages/test-menu.vue?vue&type=style&index=0&scoped=58400740&lang.css
+
+ ERROR  Internal server error: ENOENT: no such file or directory, open '/pages/test-menu.vue'
+      at Object.openSync (node:fs:596:3)
+      at Object.readFileSync (node:fs:464:35)
+      at getDescriptor (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/@vitejs/plugin-vue/dist/index.mjs:114:18)
+      at LoadPluginContext.load (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/@vitejs/plugin-vue/dist/index.mjs:3019:28)
+      at file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/vite-plugin-inspect/dist/shared/vite-plugin-inspect.DKW6Jl9b.mjs:429:26
+      at plugin.<computed> (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/vite-plugin-inspect/dist/shared/vite-plugin-inspect.DKW6Jl9b.mjs:385:14)
+      at EnvironmentPluginContainer.load (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:42265:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async loadAndTransform (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:35669:22)
+
+ℹ hmr update /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs
+✔ Vite server hmr 11 files in 73.623ms
+ERROR  API Client not available
+ERROR  API Client not available
+ℹ nuxt.config.ts updated. Restarting Nuxt...
+
+ ERROR  [unhandledRejection] read ECONNRESET
+
+    at TCP.onStreamRead (node:internal/stream_base_commons:217:20)
+    at TCP.callbackTrampoline (node:internal/async_hooks:128:17)
+
+
+ ERROR  Cannot restart nuxt:  Nuxt instance is unavailable!
+
+    at useNuxt (node_modules/@nuxt/kit/dist/index.mjs:44:11)
+    at isNuxt2 (node_modules/@nuxt/kit/dist/index.mjs:138:25)
+    at setup (node_modules/@pinia/nuxt/dist/module.mjs:18:28)
+    at normalizedModule (node_modules/@nuxt/kit/dist/index.mjs:2169:37)
+    at async installModule (node_modules/nuxt/node_modules/@nuxt/kit/dist/index.mjs:2494:276)
+    at async initNuxt (node_modules/nuxt/dist/shared/nuxt.DAkeCY9U.mjs:5853:5)
+    at async NuxtDevServer._load (node_modules/@nuxt/cli/dist/chunks/index.mjs:211:5)
+    at async NuxtDevServer.load (node_modules/@nuxt/cli/dist/chunks/index.mjs:139:7)
+    at async _applyPromised (node_modules/perfect-debounce/dist/index.mjs:54:10)
+
+  ➜ DevTools: press Shift + Alt + D in the browser (v2.6.2)
+
+✔ Vite client built in 35ms
+ℹ nuxt.config.ts updated. Restarting Nuxt...
+  ➜ DevTools: press Shift + Alt + D in the browser (v2.6.2)
+
+✔ Vite server built in 4674ms
+✔ Vite client built in 67ms
+✔ Vite server built in 2400ms
+[nitro] ✔ Nuxt Nitro server built in 1196ms
+ℹ Vite client warmed up in 8ms
+[nitro] ✔ Nuxt Nitro server built in 1385ms
+ℹ Vite client warmed up in 2ms
+ℹ Vite server warmed up in 16259ms
+ℹ Vite server warmed up in 16387ms
+✔ Vite server hmr 1 files in 0.002ms
+ℹ nuxt.config.ts updated. Restarting Nuxt...
+nuxt.config.ts updated. Restarting Nuxt...
+  ➜ DevTools: press Shift + Alt + D in the browser (v2.6.2)
+
+  ➜ DevTools: press Shift + Alt + D in the browser (v2.6.2)
+
+ℹ Re-optimizing dependencies because lockfile has changed
+✔ Vite client built in 57ms
+✔ Vite client built in 53ms
+✔ Vite server built in 2240ms
+✔ Vite server built in 2264ms
+[nitro] ✔ Nuxt Nitro server built in 3645ms
+ℹ Vite client warmed up in 2ms
+[nitro] ✔ Nuxt Nitro server built in 3621ms
+ℹ Vite client warmed up in 3ms
+ℹ hmr update /pages/user_admin.vue?macro=true, /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs
+ℹ hmr update /pages/user_admin.vue?macro=true, /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs
+[nuxt] ℹ Compiled router.options.mjs in 564.63ms
+[nuxt] ℹ Compiled plugins.client.mjs in 622.08ms
+[nuxt] ℹ Compiled types/plugins.d.ts in 1688.53ms
+[nuxt] ℹ Compiled plugins.server.mjs in 2720.55ms
+[nuxt] ℹ Compiled plugins.client.mjs in 4462.91ms
+[nuxt] ℹ Compiled types/plugins.d.ts in 4472.56ms
+ℹ Vite server warmed up in 11670ms
+ℹ Vite server warmed up in 11712ms
+✔ Vite server hmr 6 files in 1626.418ms
+✔ Vite server hmr 1 files in 0.003ms
+ℹ hmr update /pages/user_admin.vue, /pages/user_admin.vue?macro=true, /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs
+ℹ hmr update /pages/user_admin.vue?macro=true, /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs (x2)
+
+ ERROR  Internal server error: Invalid end tag.
+  Plugin: vite:vue
+  File: /home/fatboy/development/gts/admin/nuxt3-migration/src/pages/user_admin.vue:385:7
+  383|            </tr>
+  384|          </template>
+  385|        </v-data-table>
+     |         ^
+  386|      </v-card>
+  387|  
+      at createCompilerError (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:1364:17)
+      at emitError (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:2949:5)
+      at Object.onclosetag (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:2318:9)
+      at Tokenizer.stateInClosingTagName (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:785:16)
+      at Tokenizer.parse (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:1143:16)
+      at Object.baseParse (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:2988:13)
+      at Object.parse (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-dom/dist/compiler-dom.cjs.js:907:23)
+      at Object.parse$1 [as parse] (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:1794:24)
+      at createDescriptor (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/@vitejs/plugin-vue/dist/index.mjs:71:43)
+      at handleHotUpdate (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/@vitejs/plugin-vue/dist/index.mjs:2198:26)
+      at async handleHMRUpdate (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:39213:33)
+      at async onHMRUpdate (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:38605:7)
+      at async FSWatcher.<anonymous> (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:38642:5)
+
+
+ ERROR  Internal server error: Invalid end tag.
+  Plugin: vite:vue
+  File: /home/fatboy/development/gts/admin/nuxt3-migration/src/pages/user_admin.vue:385:7
+  383|            </tr>
+  384|          </template>
+  385|        </v-data-table>
+     |         ^
+  386|      </v-card>
+  387|  
+      at createCompilerError (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:1364:17)
+      at emitError (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:2949:5)
+      at Object.onclosetag (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:2318:9)
+      at Tokenizer.stateInClosingTagName (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:785:16)
+      at Tokenizer.parse (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:1143:16)
+      at Object.baseParse (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-core/dist/compiler-core.cjs.js:2988:13)
+      at Object.parse (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-dom/dist/compiler-dom.cjs.js:907:23)
+      at Object.parse$1 [as parse] (/home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:1794:24)
+      at createDescriptor (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/@vitejs/plugin-vue/dist/index.mjs:71:43)
+      at handleHotUpdate (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/@vitejs/plugin-vue/dist/index.mjs:2198:26)
+      at async handleHMRUpdate (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:39213:33)
+      at async onHMRUpdate (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:38605:7)
+      at async FSWatcher.<anonymous> (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:38642:5) (x2)
+
+
+ ERROR  Pre-transform error: Invalid end tag.
+  Plugin: vite:vue
+  File: /home/fatboy/development/gts/admin/nuxt3-migration/src/pages/user_admin.vue:385:7
+  383|            </tr>
+  384|          </template>
+  385|        </v-data-table>
+     |         ^
+  386|      </v-card>
+  387|  
+
+ℹ hmr update /pages/user_admin.vue?macro=true, /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs (x3)
+ℹ hmr update /pages/user_admin.vue, /pages/user_admin.vue?macro=true, /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs
+✔ Vite server hmr 11 files in 296.026ms
+ℹ hmr update /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs
+ℹ hmr update /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs
+ℹ hmr update /pages/AIDebuggingPanelVue3.vue?macro=true
+ℹ hmr update /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs
+ℹ hmr update /@id/virtual:nuxt:%2Fhome%2Ffatboy%2Fdevelopment%2Fgts%2Fadmin%2Fnuxt3-migration%2F.nuxt%2Froutes.mjs (x2)
+✔ Vite server hmr 9 files in 73.691ms
+
+ WARN  [Vue Router warn]: No match found for location with path "/orders/create"
+
+
+ WARN  [Vue Router warn]: No match found for location with path "/appointments"
+
+
+ WARN  [Vue Router warn]: No match found for location with path "/reports"
+
+
+ ERROR  API Client not available
+
+
+ WARN  [Vue Router warn]: No match found for location with path "/orders/create"
+
+
+ WARN  [Vue Router warn]: No match found for location with path "/appointments"
+
+
+ WARN  [Vue Router warn]: No match found for location with path "/reports"
+
+
+ WARN  [Vue Router warn]: uncaught error during route navigation:
+
+
+ ERROR  Unexpected token ':'
+
+    __vite_ssr_import_0__.default: for (; a2 > 0; ) {
+    ^
+    
+    SyntaxError: Unexpected token ':'
+    at new Script (node:vm:99:7)
+    at createScript (node:vm:249:10)
+    at Object.runInThisContext (node:vm:297:10)
+    at ViteNodeRunner.runModule (node_modules/vite-node/dist/client.mjs:396:18)
+    at ViteNodeRunner.directRequest (node_modules/vite-node/dist/client.mjs:375:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ViteNodeRunner.cachedRequest (node_modules/vite-node/dist/client.mjs:189:11)
+    at async ViteNodeRunner.dependencyRequest (node_modules/vite-node/dist/client.mjs:239:10)
+    at async src/composables/usePrintManager.ts:4:31
+    at async ViteNodeRunner.runModule (node_modules/vite-node/dist/client.mjs:397:4)
+
+
+ WARN  [Vue Router warn]: uncaught error during route navigation:
+
+
+ ERROR  Unexpected token ':'
+
+    at node_modules/jspdf/dist/jspdf.es.min.js:1650:undefined)
+    at new Script (node:vm:99:7)
+    at createScript (node:vm:249:10)
+    at Object.runInThisContext (node:vm:297:10)
+    at ViteNodeRunner.runModule (node_modules/vite-node/dist/client.mjs:396:18)
+    at ViteNodeRunner.directRequest (node_modules/vite-node/dist/client.mjs:375:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ViteNodeRunner.cachedRequest (node_modules/vite-node/dist/client.mjs:189:11)
+    at async ViteNodeRunner.dependencyRequest (node_modules/vite-node/dist/client.mjs:239:10)
+    at async src/composables/usePrintManager.ts:4:31)
+    at async ViteNodeRunner.runModule (node_modules/vite-node/dist/client.mjs:397:4)
+
+
+ WARN  [nuxt] Failed to stringify dev server logs. Received DevalueError: Cannot stringify arbitrary non-POJOs. You can define your own reducer/reviver for rich types following the instructions in https://nuxt.com/docs/api/composables/use-nuxt-app#payload.
+
+
+ ERROR  Pre-transform error: Failed to resolve import "vuex" from "src/composables/usePrintManager.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/fatboy/development/gts/admin/nuxt3-migration/src/composables/usePrintManager.ts:5:25
+  3  |  import { jsPDF } from "jspdf";
+  4  |  import { useRoute } from "vue-router";
+  5  |  import { useStore } from "vuex";
+     |                            ^
+  6  |  export const usePrintManager = () => {
+  7  |    const route = useRoute();
+
+
+ ERROR  Internal server error: Failed to resolve import "vuex" from "src/composables/usePrintManager.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/fatboy/development/gts/admin/nuxt3-migration/src/composables/usePrintManager.ts:5:25
+  3  |  import { jsPDF } from "jspdf";
+  4  |  import { useRoute } from "vue-router";
+  5  |  import { useStore } from "vuex";
+     |                            ^
+  6  |  export const usePrintManager = () => {
+  7  |    const route = useRoute();
+      at TransformPluginContext._formatLog (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:42499:41)
+      at TransformPluginContext.error (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:42496:16)
+      at normalizeUrl (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:40475:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:40594:37
+      at async Promise.all (index 4)
+      at async TransformPluginContext.transform (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:40521:7)
+      at async file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/vite-plugin-inspect/dist/shared/vite-plugin-inspect.DKW6Jl9b.mjs:401:17
+      at async EnvironmentPluginContainer.transform (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:42294:18)
+      at async loadAndTransform (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:35735:27)
+      at async viteTransformMiddleware (file:///home/fatboy/development/gts/admin/nuxt3-migration/node_modules/@nuxt/vite-builder/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:37250:24)
+
+ℹ ✨ new dependencies optimized: jsprintmanager, jspdf
+ℹ ✨ optimized dependencies changed. reloading
+
+ ERROR  Pre-transform error: Failed to load url /home/fatboy/development/gts/admin/nuxt3-migration/node_modules/vuetify/lib/framework.js?v=5ba3da2c (resolved id: /home/fatboy/development/gts/admin/nuxt3-migration/node_modules/vuetify/lib/framework.js?v=5ba3da2c) in /home/fatboy/development/gts/admin/nuxt3-migration/src/plugins/vuetify.ts. Does the file exist?
+
+
+ ERROR  Pre-transform error: Failed to load url /home/fatboy/development/gts/admin/nuxt3-migration/node_modules/vuetify/lib/components/index.js?v=5ba3da2c (resolved id: /home/fatboy/development/gts/admin/nuxt3-migration/node_modules/vuetify/lib/components/index.js?v=5ba3da2c) in /home/fatboy/development/gts/admin/nuxt3-migration/src/plugins/vuetify.ts. Does the file exist?
+
+
+ ERROR  Pre-transform error: Failed to load url /home/fatboy/development/gts/admin/nuxt3-migration/node_modules/vuetify/lib/directives/index.js?v=5ba3da2c (resolved id: /home/fatboy/development/gts/admin/nuxt3-migration/node_modules/vuetify/lib/directives/index.js?v=5ba3da2c) in /home/fatboy/development/gts/admin/nuxt3-migration/src/plugins/vuetify.ts. Does the file exist?
+
+
+ ERROR  Pre-transform error: Failed to load url /home/fatboy/development/gts/admin/nuxt3-migration/node_modules/vuetify/lib/framework.js?v=5ba3da2c (resolved id: /home/fatboy/development/gts/admin/nuxt3-migration/node_modules/vuetify/lib/framework.js?v=5ba3da2c) in /home/fatboy/development/gts/admin/nuxt3-migration/src/plugins/vuetify.ts. Does the file exist?
+
+
+ WARN  [Vue Router warn]: uncaught error during route navigation:
+
+
+ ERROR  Unexpected token ':'
+
+    at node_modules/jspdf/dist/jspdf.es.min.js:1650:undefined)
+    at new Script (node:vm:99:7)
+    at createScript (node:vm:249:10)
+    at Object.runInThisContext (node:vm:297:10)
+    at ViteNodeRunner.runModule (node_modules/vite-node/dist/client.mjs:396:18)
+    at ViteNodeRunner.directRequest (node_modules/vite-node/dist/client.mjs:375:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ViteNodeRunner.cachedRequest (node_modules/vite-node/dist/client.mjs:189:11)
+    at async ViteNodeRunner.dependencyRequest (node_modules/vite-node/dist/client.mjs:239:10)
+    at async src/composables/usePrintManager.ts:4:31)
+    at async ViteNodeRunner.runModule (node_modules/vite-node/dist/client.mjs:397:4)
+
+
+ WARN  [Vue Router warn]: uncaught error during route navigation:
+
+
+ ERROR  Unexpected token ':'
+
+    at node_modules/jspdf/dist/jspdf.es.min.js:1650:undefined:undefined:undefined)
+    at new Script (node:vm:99:7)
+    at createScript (node:vm:249:10)
+    at Object.runInThisContext (node:vm:297:10)
+    at ViteNodeRunner.runModule (node_modules/vite-node/dist/client.mjs:396:18)
+    at ViteNodeRunner.directRequest (node_modules/vite-node/dist/client.mjs:375:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ViteNodeRunner.cachedRequest (node_modules/vite-node/dist/client.mjs:189:11)
+    at async ViteNodeRunner.dependencyRequest (node_modules/vite-node/dist/client.mjs:239:10)
+    at async src/composables/usePrintManager.ts:4:31)
+    at async ViteNodeRunner.runModule (node_modules/vite-node/dist/client.mjs:397:4)
+
+
+ WARN  [nuxt] Failed to stringify dev server logs. Received DevalueError: Cannot stringify arbitrary non-POJOs. You can define your own reducer/reviver for rich types following the instructions in https://nuxt.com/docs/api/composables/use-nuxt-app#payload.
+

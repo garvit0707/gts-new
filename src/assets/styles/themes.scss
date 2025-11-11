@@ -1,0 +1,210 @@
+// HALO Theme System Styles
+// Additional theme-specific styles and transitions
+
+// Smooth theme transitions
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
+
+// Skip transitions for interactive elements to maintain responsiveness
+.v-btn,
+.v-btn *,
+.v-chip,
+.v-chip *,
+.v-list-item,
+.v-list-item *,
+.v-input,
+.v-input * {
+  transition: none !important;
+}
+
+// Theme-specific enhancements
+.v-theme--haloDawn {
+  // Light theme specific styles
+  .v-navigation-drawer {
+    background: linear-gradient(to bottom, #ffffff, #fafafa);
+  }
+  
+  .v-app-bar {
+    background: linear-gradient(to right, #1976D2, #2196F3) !important;
+    color: white !important;
+  }
+  
+  .v-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.v-theme--haloNight {
+  // Dark theme specific styles
+  .v-navigation-drawer {
+    background: linear-gradient(to bottom, #1E1E1E, #121212);
+  }
+  
+  .v-app-bar {
+    background: linear-gradient(to right, #0D47A1, #1565C0) !important;
+  }
+  
+  .v-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+  
+  // Better contrast for dark theme
+  .v-list-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+}
+
+.v-theme--haloNexus {
+  // Modern theme specific styles
+  .v-navigation-drawer {
+    background: linear-gradient(135deg, #ffffff 0%, #E8F5E9 100%);
+  }
+  
+  .v-app-bar {
+    background: linear-gradient(to right, #00695C, #00897B) !important;
+    color: white !important;
+  }
+  
+  .v-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 137, 123, 0.1);
+  }
+  
+  .v-btn {
+    border-radius: 8px;
+  }
+  
+  // Modern typography
+  .v-toolbar-title {
+    font-weight: 600;
+    letter-spacing: -0.5px;
+  }
+}
+
+.v-theme--haloLegacy {
+  // Classic theme specific styles
+  .v-navigation-drawer {
+    background: linear-gradient(to bottom, #FFF8F3, #FAF9F6);
+    border-right: 2px solid #F5E6D3;
+  }
+  
+  .v-app-bar {
+    background: linear-gradient(to right, #283593, #3949AB) !important;
+    color: white !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  
+  .v-card {
+    border: 1px solid rgba(121, 85, 72, 0.1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  // Classic serif headings
+  h1, h2, h3, .v-toolbar-title {
+    font-family: Georgia, serif;
+  }
+  
+  .v-btn {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+// Theme-aware scrollbars
+.v-theme--haloNight {
+  ::-webkit-scrollbar {
+    background-color: #1E1E1E;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background-color: #424242;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #616161;
+  }
+}
+
+.v-theme--haloDawn,
+.v-theme--haloNexus,
+.v-theme--haloLegacy {
+  ::-webkit-scrollbar {
+    background-color: #F5F5F5;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background-color: #BDBDBD;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #9E9E9E;
+  }
+}
+
+// Global scrollbar styles
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+// Theme transition animation
+.theme-transitioning {
+  * {
+    transition: all 0.3s ease !important;
+  }
+  
+  &::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.1);
+    pointer-events: none;
+    animation: themeFlash 0.3s ease-out;
+  }
+}
+
+@keyframes themeFlash {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+// Accessibility improvements
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .v-theme--haloDawn .v-card,
+  .v-theme--haloNexus .v-card,
+  .v-theme--haloLegacy .v-card {
+    border: 2px solid currentColor;
+  }
+  
+  .v-theme--haloNight .v-card {
+    border: 2px solid #FFFFFF;
+  }
+}
